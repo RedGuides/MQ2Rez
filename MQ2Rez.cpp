@@ -398,17 +398,19 @@ void TheRezCommand(PlayerClient*, const char* szLine)
 
 }
 
-bool CanRespawn()
+bool ReadyToRespawn()
 {
 	if (CSidlScreenWnd* pWnd = pRespawnWnd) {
 		if (pWnd->IsVisible()) {
 			if (CListWnd* clist = (CListWnd*)pWnd->GetChildItem("OptionsList")) {
 				if (CButtonWnd* cButton = (CButtonWnd*)pWnd->GetChildItem("SelectButton")) {
+					bool bReady = false;
 					for (int index = 0; index < clist->ItemsArray.Count; index++) {
 						if (!ReleaseToBind) {
 							if (!clist->GetItemText(index, 1).CompareN("Resurrect", 9)) {
 								if (clist->GetCurSel() != index)
 									clist->SetCurSel(index);
+								bReady = true;
 								break;
 							}
 						}
@@ -416,11 +418,12 @@ bool CanRespawn()
 							if (!clist->GetItemText(index, 1).CompareN("Bind Location", 13)) {
 								if (clist->GetCurSel() != index)
 									clist->SetCurSel(index);
+								bReady = true;
 								break;
 							}
 						}
 					}
-					if (cButton->IsEnabled()) {
+					if (bReady && cButton->IsEnabled()) {
 						return true;
 					}
 				}
@@ -454,7 +457,7 @@ void AcceptRez()
 	}
 }
 
-void SpawnAtCorpse()
+void ClickRespawn()
 {
 	if (!bQuiet) {
 		WriteChatf(PLUGINMSG "\ag Respawning");
@@ -589,8 +592,8 @@ PLUGIN_API void OnPulse()
 
 	if (IAmDead()) {
 		if (GetTickCount64() < AcceptedRez) {
-			if (CanRespawn())
-				SpawnAtCorpse();
+			if (ReadyToRespawn())
+				ClickRespawn();
 		}
 	}
 }

@@ -10,9 +10,9 @@ Holds the data type Rez
 
 ## Forms
 <!--tlo-forms-start-->
-### {{ renderMember(type='Rez', name='Rez') }}
-
-:   Returns "Rez" if plugin loaded
+/// member | Rez Rez
+Returns "Rez" if plugin loaded
+///
 
 <!--tlo-forms-end-->
 

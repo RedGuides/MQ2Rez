@@ -10,33 +10,33 @@ Returns information on MQ2Rez settings
 
 ## Members
 <!--dt-members-start-->
-### {{ renderMember(type='float', name='Version') }}
+/// member | float Version
+Returns plugin version
+///
 
-:   Returns plugin version
+/// member | bool Accept
+Returns TRUE if Accept is on
+///
 
-### {{ renderMember(type='bool', name='Accept') }}
+/// member | int Percent
+Returns the value from RezPct
+///
 
-:   Returns TRUE if Accept is on
+/// member | bool SafeMode
+Returns TRUE if SafeMode is on
+///
 
-### {{ renderMember(type='int', name='Percent') }}
+/// member | bool Voice
+Returns TRUE if VoiceNotify is on
+///
 
-:   Returns the value from RezPct
+/// member | bool Release
+Returns TRUE if ReleaseToBind is on
+///
 
-### {{ renderMember(type='bool', name='SafeMode') }}
-
-:   Returns TRUE if SafeMode is on
-
-### {{ renderMember(type='bool', name='Voice') }}
-
-:   Returns TRUE if VoiceNotify is on
-
-### {{ renderMember(type='bool', name='Release') }}
-
-:   Returns TRUE if ReleaseToBind is on
-
-### {{ renderMember(type='int', name='Delay') }}
-
-:   Returns the value from Delay
+/// member | int Delay
+Returns the value from Delay
+///
 
 <!--dt-members-end-->
 
